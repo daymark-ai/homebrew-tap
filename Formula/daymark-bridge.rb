@@ -1,18 +1,18 @@
 class DaymarkBridge < Formula
   desc "Connect local cameras and NVRs to Daymark"
   homepage "https://daymark.so"
-  url "https://github.com/daymark-ai/bridge/releases/download/v0.2.0/daymark-bridge-0.2.0.tar.gz"
-  sha256 "63382111a30d1f3296a1e56b1948587bf7d5007df618f1ed044d962aa78ad76d"
+  url "https://github.com/daymark-ai/bridge/releases/download/v0.3.0/daymark-bridge-0.3.0.tar.gz"
+  sha256 "ab3b9556683e2843e78080f499b291c38448d84ad9681c880e9c2856f1f2aebc"
   license :cannot_represent
 
   depends_on "ffmpeg"
-  depends_on "node@22"
+  depends_on "node@24"
 
   def install
     libexec.install Dir["*"]
 
     cd libexec do
-      system Formula["node@22"].opt_bin/"npm", "ci", "--omit=dev"
+      system Formula["node@24"].opt_bin/"npm", "ci", "--omit=dev"
     end
 
     (etc/"daymark-bridge").mkpath
@@ -21,10 +21,10 @@ class DaymarkBridge < Formula
     (bin/"daymark-bridge").write <<~EOS
       #!/bin/sh
       set -eu
-      export PATH="#{Formula["node@22"].opt_bin}:#{Formula["ffmpeg"].opt_bin}:$PATH"
+      export PATH="#{Formula["node@24"].opt_bin}:#{Formula["ffmpeg"].opt_bin}:$PATH"
       export DAYMARK_CONFIG="${DAYMARK_CONFIG:-#{etc}/daymark-bridge/config.yaml}"
       export DAYMARK_STATE_DIR="${DAYMARK_STATE_DIR:-#{var}/daymark-bridge}"
-      exec "#{Formula["node@22"].opt_bin}/node" "#{libexec}/dist/cli.js" "$@"
+      exec "#{Formula["node@24"].opt_bin}/node" "#{libexec}/dist/cli.js" "$@"
     EOS
     chmod 0755, bin/"daymark-bridge"
   end

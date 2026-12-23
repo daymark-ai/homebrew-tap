@@ -4,12 +4,22 @@ Official Homebrew tap for [Daymark Bridge](https://daymark.so).
 
 ## Install
 
+### Menu bar app (recommended on macOS)
+
+```sh
+brew install --cask daymark-ai/tap/daymark-bridge
+```
+
+Installs **Daymark Bridge.app** into `/Applications` with bundled Node.js, FFmpeg, Launch at Login, sleep prevention, and a built-in setup window.
+
+### CLI & background service
+
 ```sh
 brew install daymark-ai/tap/daymark-bridge
 brew services start daymark-bridge
 ```
 
-Then open [`http://127.0.0.1:8090/setup`](http://127.0.0.1:8090/setup) to connect your cameras and [`http://127.0.0.1:8090`](http://127.0.0.1:8090) to scan the pairing QR code.
+Then open [`http://127.0.0.1:8090`](http://127.0.0.1:8090) to pair your phone and connect your cameras. Changes apply live with no restart required.
 
 ## Local MCP server
 

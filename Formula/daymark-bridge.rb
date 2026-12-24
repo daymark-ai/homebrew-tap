@@ -1,8 +1,8 @@
 class DaymarkBridge < Formula
   desc "Connect local cameras and NVRs to Daymark"
   homepage "https://daymark.so"
-  url "https://github.com/daymark-ai/bridge/releases/download/v0.3.0/daymark-bridge-0.3.0.tar.gz"
-  sha256 "ab3b9556683e2843e78080f499b291c38448d84ad9681c880e9c2856f1f2aebc"
+  url "https://github.com/daymark-ai/bridge/releases/download/v0.3.1/daymark-bridge-0.3.1.tar.gz"
+  sha256 "fcc7620a32b09c56acb5202c0f420c8614ff2c082c4a67f9b2d54547643f8e72"
   license :cannot_represent
 
   depends_on "ffmpeg"

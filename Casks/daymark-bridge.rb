@@ -1,8 +1,8 @@
 cask "daymark-bridge" do
   arch arm: "arm64"
 
-  version "0.3.1"
-  sha256 "2a5041b5ed4fa0d38e8b41e97447a3b38b02fa84462921b686754ce6354f25c7"
+  version "0.3.2"
+  sha256 "43fba5f7be8b84075c7cacf5059c9f9496a54f6f269ee0e2880cf1bc29ce7bef"
 
   url "https://github.com/daymark-ai/bridge/releases/download/v#{version}/Daymark-Bridge-#{version}-#{arch}.dmg",
       verified: "github.com/daymark-ai/bridge/"

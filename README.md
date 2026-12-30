@@ -31,6 +31,14 @@ daymark-bridge mcp
 
 ## Upgrade
 
+Menu bar app:
+
+```sh
+brew upgrade --cask daymark-ai/tap/daymark-bridge
+```
+
+CLI & background service:
+
 ```sh
 brew upgrade daymark-ai/tap/daymark-bridge
 brew services restart daymark-bridge
